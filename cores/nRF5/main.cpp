@@ -39,7 +39,11 @@ void Bluefruit_printInfo() {}
 void initVariant() __attribute__((weak));
 void initVariant() { }
 
+// Loop task stack in words (256*4 = 4 KB). Overridable from build flags (-D LOOP_STACK_SZ=...): the 4 KB
+// default overflowed on deep receive paths in MeshCore (remote-admin OTA install, LittleFS writes).
+#ifndef LOOP_STACK_SZ
 #define LOOP_STACK_SZ       (256*4)
+#endif
 #define CALLBACK_STACK_SZ   (256*3)
 
 static TaskHandle_t  _loopHandle;
@@ -147,4 +151,3 @@ int _write (int fd, const void *buf, size_t count)
 }
 
 }
-
